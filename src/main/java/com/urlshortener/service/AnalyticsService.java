@@ -148,11 +148,11 @@ public class AnalyticsService {
             return "Edge";
         } else if (userAgent.contains("opera") || userAgent.contains("opr")) {
             return "Opera";
-        } else if (userAgent.contains("chrome") && !userAgent.contains("edg")) {
+        } else if (userAgent.contains("chrome")) {
             return "Chrome";
         } else if (userAgent.contains("firefox")) {
             return "Firefox";
-        } else if (userAgent.contains("safari") && !userAgent.contains("chrome")) {
+        } else if (userAgent.contains("safari")) {
             return "Safari";
         } else {
             return "Other";
