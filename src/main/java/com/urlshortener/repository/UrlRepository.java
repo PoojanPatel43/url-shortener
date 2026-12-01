@@ -33,8 +33,8 @@ public interface UrlRepository extends JpaRepository<Url, Long> {
     @Query("SELECT COUNT(u) FROM Url u WHERE u.user = :user")
     long countByUser(@Param("user") User user);
 
-    @Query("SELECT SUM(u.clickCount) FROM Url u WHERE u.user = :user")
-    Long getTotalClicksByUser(@Param("user") User user);
+    @Query("SELECT COALESCE(SUM(u.clickCount), 0) FROM Url u WHERE u.user = :user")
+    long getTotalClicksByUser(@Param("user") User user);
 
     @Query("SELECT COUNT(u) FROM Url u WHERE u.isActive = true")
     long countActiveUrls();

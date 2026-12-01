@@ -64,8 +64,8 @@ public class UserService {
     }
 
     public UserResponse mapToUserResponse(User user) {
-        Long totalUrls = urlRepository.countByUser(user);
-        Long totalClicks = urlRepository.getTotalClicksByUser(user);
+        long totalUrls = urlRepository.countByUser(user);
+        long totalClicks = urlRepository.getTotalClicksByUser(user);
 
         return UserResponse.builder()
                 .id(user.getId())
@@ -74,7 +74,7 @@ public class UserService {
                 .role(user.getRole().name())
                 .enabled(user.getEnabled())
                 .totalUrls(totalUrls)
-                .totalClicks(totalClicks != null ? totalClicks : 0L)
+                .totalClicks(totalClicks)
                 .createdAt(user.getCreatedAt())
                 .build();
     }
