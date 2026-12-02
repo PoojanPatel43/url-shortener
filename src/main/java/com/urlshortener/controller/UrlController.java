@@ -79,7 +79,7 @@ public class UrlController {
             @Parameter(description = "The short code of the URL") @PathVariable String shortCode,
             @AuthenticationPrincipal CustomUserDetails userDetails) {
 
-        log.warn("User {} deleting URL: {}", userDetails.getUsername(), shortCode);
+        log.info("User {} deleting URL: {}", userDetails.getUsername(), shortCode);
         urlService.deleteUrl(shortCode, userDetails.toUser());
         return ResponseEntity.ok(ApiResponse.success("URL deleted successfully", null));
     }
