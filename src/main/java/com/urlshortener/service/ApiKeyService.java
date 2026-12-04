@@ -46,7 +46,7 @@ public class ApiKeyService {
         String keyHash = apiKeyAuthenticationService.hashApiKey(fullKey);
 
         LocalDateTime expiresAt = null;
-        if (request.getExpirationDays() != null && request.getExpirationDays() > 0) {
+        if (request.getExpirationDays() != null) {
             expiresAt = LocalDateTime.now().plusDays(request.getExpirationDays());
         }
 

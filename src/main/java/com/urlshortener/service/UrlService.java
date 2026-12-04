@@ -80,7 +80,7 @@ public class UrlService {
         }
 
         LocalDateTime expiresAt = null;
-        if (request.getExpirationDays() != null && request.getExpirationDays() > 0) {
+        if (request.getExpirationDays() != null) {
             expiresAt = LocalDateTime.now().plusDays(request.getExpirationDays());
         } else if (defaultExpirationDays > 0) {
             expiresAt = LocalDateTime.now().plusDays(defaultExpirationDays);
