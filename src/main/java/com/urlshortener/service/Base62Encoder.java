@@ -8,7 +8,7 @@ import java.security.SecureRandom;
 public class Base62Encoder {
 
     private static final String BASE62_CHARS = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
-    private static final int BASE = 62;
+    private static final int BASE = BASE62_CHARS.length();
     private final SecureRandom random = new SecureRandom();
 
     public String generateRandom(int length) {
