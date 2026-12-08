@@ -51,7 +51,7 @@ public class AdminService {
         long clicksThisWeek = clickAnalyticsRepository.countClicksSinceDate(startOfWeek);
         long clicksThisMonth = clickAnalyticsRepository.countClicksSinceDate(startOfMonth);
 
-        log.info("Platform stats - Users: {} ({} disabled), URLs: {} ({} active), Total clicks: {}",
+        log.debug("Platform stats - Users: {} ({} disabled), URLs: {} ({} active), Total clicks: {}",
                 totalUsers, disabledUsers, totalUrls, activeUrls, totalClicks);
 
         return AdminStatsResponse.builder()
