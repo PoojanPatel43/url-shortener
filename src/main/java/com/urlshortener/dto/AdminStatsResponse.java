@@ -11,14 +11,14 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class AdminStatsResponse {
 
-    private Long totalUsers;
-    private Long newUsersToday;
-    private Long disabledUsers;
-    private Long totalUrls;
-    private Long activeUrls;
-    private Long urlsCreatedToday;
-    private Long totalClicks;
-    private Long clicksToday;
-    private Long clicksThisWeek;
-    private Long clicksThisMonth;
+    private long totalUsers;
+    private long newUsersToday;
+    private long disabledUsers;
+    private long totalUrls;
+    private long activeUrls;
+    private long urlsCreatedToday;
+    private long totalClicks;
+    private long clicksToday;
+    private long clicksThisWeek;
+    private long clicksThisMonth;
 }
