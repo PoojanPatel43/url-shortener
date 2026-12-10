@@ -118,7 +118,7 @@ public class AnalyticsService {
         return stats.stream()
                 .map(row -> {
                     String name = row[0] != null ? row[0].toString() : "Unknown";
-                    Long count = (Long) row[1];
+                    long count = (Long) row[1];
                     double percentage = totalClicks > 0 ? (count * 100.0) / totalClicks : 0;
                     return AnalyticsResponse.StatEntry.builder()
                             .name(name)

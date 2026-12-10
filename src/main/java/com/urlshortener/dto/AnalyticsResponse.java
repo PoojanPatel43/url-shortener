@@ -13,11 +13,11 @@ import java.util.List;
 @AllArgsConstructor
 public class AnalyticsResponse {
 
-    private Long totalClicks;
-    private Long uniqueVisitors;
-    private Long clicksLast24Hours;
-    private Long clicksLast7Days;
-    private Long clicksLast30Days;
+    private long totalClicks;
+    private long uniqueVisitors;
+    private long clicksLast24Hours;
+    private long clicksLast7Days;
+    private long clicksLast30Days;
     private List<DailyClicks> dailyClicks;
     private List<StatEntry> topCountries;
     private List<StatEntry> topBrowsers;
@@ -31,7 +31,7 @@ public class AnalyticsResponse {
     @AllArgsConstructor
     public static class DailyClicks {
         private String date;
-        private Long clicks;
+        private long clicks;
     }
 
     @Data
@@ -40,7 +40,7 @@ public class AnalyticsResponse {
     @AllArgsConstructor
     public static class StatEntry {
         private String name;
-        private Long count;
-        private Double percentage;
+        private long count;
+        private double percentage;
     }
 }
