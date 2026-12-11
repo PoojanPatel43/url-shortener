@@ -107,13 +107,14 @@ public class AuthService {
 
     @Transactional
     public void logout(String refreshTokenValue) {
-        RefreshToken token = refreshTokenRepository.findByToken(refreshTokenValue).orElse(null);
-        if (token != null) {
-            log.info("User logged out: {}", token.getUser().getEmail());
-            refreshTokenRepository.delete(token);
-        } else {
-            log.debug("Logout attempted with invalid token");
-        }
+        refreshTokenRepository.findByToken(refreshTokenValue)
+                .ifPresentOrElse(
+                        token -> {
+                            log.info("User logged out: {}", token.getUser().getEmail());
+                            refreshTokenRepository.delete(token);
+                        },
+                        () -> log.debug("Logout attempted with invalid token")
+                );
     }
 
     private AuthResponse createAuthResponse(User user) {
