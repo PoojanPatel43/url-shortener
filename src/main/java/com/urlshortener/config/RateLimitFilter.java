@@ -45,7 +45,6 @@ public class RateLimitFilter extends OncePerRequestFilter {
         if (probe.isConsumed()) {
             response.addHeader("X-Rate-Limit-Remaining", String.valueOf(probe.getRemainingTokens()));
 
-            // Log warning when approaching rate limit
             if (probe.getRemainingTokens() < 10) {
                 log.debug("Client {} approaching rate limit. Remaining: {}", clientKey, probe.getRemainingTokens());
             }
@@ -70,7 +69,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
     }
 
     private String getClientKey(HttpServletRequest request) {
-        // Use API key if present, otherwise use IP
+        // Resolve bucket key: API key → JWT → client IP
         String apiKey = request.getHeader("X-API-Key");
         if (apiKey != null && !apiKey.isBlank()) {
             return "apikey:" + apiKey.substring(0, Math.min(apiKey.length(), 10));
