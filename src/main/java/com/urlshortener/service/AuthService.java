@@ -124,7 +124,6 @@ public class AuthService {
         return AuthResponse.builder()
                 .accessToken(accessToken)
                 .refreshToken(refreshToken)
-                .tokenType("Bearer")
                 .expiresIn(jwtTokenProvider.getJwtExpiration() / 1000)
                 .user(AuthResponse.UserResponse.builder()
                         .id(user.getId())
