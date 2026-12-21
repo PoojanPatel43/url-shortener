@@ -43,7 +43,7 @@ public class ApiKeyAuthenticationService {
                     return new CustomUserDetails(apiKey.getUser());
                 })
                 .orElseGet(() -> {
-                    log.warn("API key authentication failed");
+                    log.debug("API key authentication failed");
                     return null;
                 });
     }
