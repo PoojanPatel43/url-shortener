@@ -33,9 +33,11 @@ public class UserService {
     @Transactional
     public UserResponse updateUser(User user, UpdateUserRequest request) {
         User fullUser = findById(user.getId());
+        boolean changed = false;
 
         if (request.getName() != null && !request.getName().isBlank()) {
             fullUser.setName(request.getName().trim());
+            changed = true;
         }
 
         if (request.getNewPassword() != null && !request.getNewPassword().isBlank()) {
@@ -55,10 +57,13 @@ public class UserService {
             fullUser.setPassword(passwordEncoder.encode(request.getNewPassword()));
             refreshTokenRepository.deleteByUser(fullUser);
             log.info("Password updated and refresh tokens revoked for user: {}", fullUser.getEmail());
+            changed = true;
         }
 
-        userRepository.save(fullUser);
-        log.info("User profile updated: {}", fullUser.getEmail());
+        if (changed) {
+            userRepository.save(fullUser);
+            log.info("User profile updated: {}", fullUser.getEmail());
+        }
 
         return mapToUserResponse(fullUser);
     }
