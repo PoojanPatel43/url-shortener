@@ -81,11 +81,11 @@ public class AdminService {
 
     @Transactional
     public void toggleUserStatus(Long userId) {
-        preventSelfAction(userId, "disable");
+        preventSelfAction(userId, "modify");
 
         User user = findUserById(userId);
 
-        preventAdminTargeting(user, "disable");
+        preventAdminTargeting(user, "modify");
 
         boolean previousStatus = user.getEnabled();
         user.setEnabled(!previousStatus);
