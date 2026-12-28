@@ -151,17 +151,24 @@ public class UrlService {
             throw new BadRequestException("Cannot update a deactivated URL");
         }
 
+        boolean changed = false;
+
         if (request.getUrl() != null && !request.getUrl().isBlank()) {
             validateUrl(request.getUrl());
             url.setOriginalUrl(request.getUrl());
+            changed = true;
         }
 
         if (request.getExpirationDays() != null) {
             url.setExpiresAt(LocalDateTime.now().plusDays(request.getExpirationDays()));
+            changed = true;
         }
 
-        url = urlRepository.save(url);
-        log.info("Updated URL: {} by user: {}", shortCode, user.getEmail());
+        if (changed) {
+            url = urlRepository.save(url);
+            log.info("Updated URL: {} by user: {}", shortCode, user.getEmail());
+        }
+
         return mapToResponse(url);
     }
 
