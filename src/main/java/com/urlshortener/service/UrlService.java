@@ -184,7 +184,7 @@ public class UrlService {
 
         url.setIsActive(false);
         urlRepository.save(url);
-        log.info("Deactivated URL: {}", shortCode);
+        log.info("Deactivated URL: {} by user: {}", shortCode, user.getEmail());
     }
 
     @Transactional

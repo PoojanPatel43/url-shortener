@@ -13,7 +13,6 @@ import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
@@ -22,7 +21,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
-@Slf4j
 @RestController
 @RequestMapping("/urls")
 @RequiredArgsConstructor
@@ -79,7 +77,6 @@ public class UrlController {
             @Parameter(description = "The short code of the URL") @PathVariable String shortCode,
             @AuthenticationPrincipal CustomUserDetails userDetails) {
 
-        log.info("User {} deleting URL: {}", userDetails.getUsername(), shortCode);
         urlService.deleteUrl(shortCode, userDetails.toUser());
         return ResponseEntity.ok(ApiResponse.success("URL deleted successfully", null));
     }
