@@ -15,7 +15,7 @@ public class AuthResponse {
     private String refreshToken;
     @Builder.Default
     private String tokenType = "Bearer";
-    private Long expiresIn;
+    private long expiresIn;
     private UserResponse user;
 
     @Data
